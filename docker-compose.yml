@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: invoxa-postgres
+    ports:
+      - '5433:5432'
+    environment:
+      POSTGRES_USER: invoxa_user
+      POSTGRES_PASSWORD: invoxa_password
+      POSTGRES_DB: invoxa_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - invoxa-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: invoxa-redis
+    ports:
+      - '6379:6379'
+    volumes:
+      - redisdata:/data
+    command: redis-server --save 60 1 --loglevel warning
+    networks:
+      - invoxa-network
+
+volumes:
+  pgdata:
+    driver: local
+  redisdata:
+    driver: local
+
+networks:
+  invoxa-network:
+    driver: bridge
