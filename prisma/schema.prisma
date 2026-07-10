@@ -19,6 +19,8 @@ model Company {
   website        String?          @db.VarChar(255)
   status         String           @default("ACTIVE") @db.VarChar(50)
   isActive       Boolean          @default(true) @map("is_active")
+  isDemo         Boolean          @default(false) @map("is_demo")
+  expiresAt      DateTime?        @map("expires_at") @db.Timestamptz(6)
   createdAt      DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt      DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
   createdBy      String?          @map("created_by") @db.Uuid

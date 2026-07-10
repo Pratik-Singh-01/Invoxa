@@ -5,6 +5,11 @@ import { AuthController } from './auth.controller';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { PermissionGuard } from './guards/permission.guard';
 
+import { DemoFactory } from './services/demo-factory.service';
+import { DemoSeedService } from './services/demo-seed.service';
+import { DemoProvisioningService } from './services/demo-provisioning.service';
+import { DemoCleanupService } from './services/demo-cleanup.service';
+
 @Module({
   imports: [
     JwtModule.register({
@@ -14,7 +19,24 @@ import { PermissionGuard } from './guards/permission.guard';
     }),
   ],
   controllers: [AuthController],
-  providers: [AuthService, JwtAuthGuard, PermissionGuard],
-  exports: [AuthService, JwtAuthGuard, PermissionGuard, JwtModule],
+  providers: [
+    AuthService,
+    JwtAuthGuard,
+    PermissionGuard,
+    DemoFactory,
+    DemoSeedService,
+    DemoProvisioningService,
+    DemoCleanupService,
+  ],
+  exports: [
+    AuthService,
+    JwtAuthGuard,
+    PermissionGuard,
+    JwtModule,
+    DemoFactory,
+    DemoSeedService,
+    DemoProvisioningService,
+    DemoCleanupService,
+  ],
 })
 export class IdentityModule {}
