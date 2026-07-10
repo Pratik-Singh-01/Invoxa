@@ -2,7 +2,6 @@ import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
-import { PrismaService } from '../../database/prisma.service';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { PermissionGuard } from './guards/permission.guard';
 
@@ -15,7 +14,7 @@ import { PermissionGuard } from './guards/permission.guard';
     }),
   ],
   controllers: [AuthController],
-  providers: [AuthService, PrismaService, JwtAuthGuard, PermissionGuard],
+  providers: [AuthService, JwtAuthGuard, PermissionGuard],
   exports: [AuthService, JwtAuthGuard, PermissionGuard, JwtModule],
 })
 export class IdentityModule {}
