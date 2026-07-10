@@ -1,7 +1,8 @@
-import { Controller, Post, Body, Req, Get, UseGuards, Delete, Param, Patch } from '@nestjs/common';
-import { Request } from 'express';
+import { Controller, Post, Body, Req, Res, Get, UseGuards, Delete, Param, Patch } from '@nestjs/common';
+import { Request, Response } from 'express';
 import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
+import { DemoProvisioningService } from './services/demo-provisioning.service';
 import { RegisterDto, LoginDto, ChangePasswordDto, UpdateProfileDto } from './dto/auth.dto';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { CurrentUser, ICurrentUser } from './decorators/current-user.decorator';
@@ -9,7 +10,10 @@ import { CurrentUser, ICurrentUser } from './decorators/current-user.decorator';
 @ApiTags('Authentication')
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) {}
+  constructor(
+    private readonly authService: AuthService,
+    private readonly demoProvisioningService: DemoProvisioningService,
+  ) {}
 
   @Post('register')
   @ApiOperation({ summary: 'Register a new company and owner administrator account' })
@@ -42,10 +46,50 @@ export class AuthController {
   @Post('demo-login')
   @ApiOperation({ summary: 'Authenticate demo credentials and populate large demo database' })
   @ApiResponse({ status: 200, description: 'Successfully authenticated' })
-  async demoLogin(@Req() req: Request) {
+  async demoLogin(
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
+  ) {
     const ipAddress = req.ip;
     const userAgent = req.headers['user-agent'];
-    const data = await this.authService.demoLogin(ipAddress, userAgent);
+
+    // Parse cookies manually as cookie-parser isn't registered globally
+    const cookies: Record<string, string> = {};
+    const cookieHeader = req.headers.cookie;
+    if (cookieHeader) {
+      cookieHeader.split(';').forEach((cookie) => {
+        const parts = cookie.split('=');
+        const name = parts.shift()?.trim();
+        const val = parts.join('=')?.trim();
+        if (name) {
+          cookies[name] = decodeURIComponent(val);
+        }
+      });
+    }
+
+    const demoSessionId = cookies['invoxa_demo_session'];
+    let data = null;
+
+    if (demoSessionId) {
+      data = await this.demoProvisioningService.getExistingDemoSession(
+        demoSessionId,
+        ipAddress,
+        userAgent,
+      );
+    }
+
+    if (!data) {
+      data = await this.demoProvisioningService.provisionNewDemo(ipAddress, userAgent);
+      // Set HTTP-only cookie with a 2 hour expiry time
+      res.cookie('invoxa_demo_session', data.user.tenantId, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        path: '/',
+        maxAge: 2 * 60 * 60 * 1000, // 2 hours
+      });
+    }
+
     return {
       success: true,
       message: 'Demo login successful',

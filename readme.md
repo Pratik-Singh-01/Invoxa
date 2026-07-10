@@ -1,11 +1,3 @@
-# 🚀 Invoxa – Modern Business Operating System
-
-![React](https://img.shields.io/badge/React-18-blue)
-![NestJS](https://img.shields.io/badge/NestJS-11-red)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)
-![License](https://img.shields.io/badge/License-MIT-green)
-
 ## Overview
 
 Invoxa is a modern ERP / CRM platform designed for SMEs.
