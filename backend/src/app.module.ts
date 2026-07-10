@@ -20,9 +20,11 @@ import { NotificationsModule } from './modules/notifications/notifications.modul
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { APP_GUARD } from '@nestjs/core';
 import { DemoReadOnlyGuard } from './modules/identity/guards/demo-read-only.guard';
+import { PrismaModule } from './database/prisma.module';
 
 @Module({
   imports: [
+    PrismaModule,
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: ['.env'],

@@ -5,7 +5,7 @@ import { PrismaService } from '../../database/prisma.service';
 
 @Module({
   controllers: [AiController],
-  providers: [AiService, PrismaService],
+  providers: [AiService],
   exports: [AiService],
 })
 export class AiModule {}
