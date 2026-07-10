@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://invoxa-t2ix.onrender.com/api/:path*"
+    },
+    {
+      "source": "/uploads/:path*",
+      "destination": "https://invoxa-t2ix.onrender.com/uploads/:path*"
+    }
+  ]
+}
