@@ -42,3 +42,6 @@ Thumbs.db
 *.sqlite
 .eslintcache
 .prettiercache
+
+# personal notes
+docs/interview-preparation-guide.md
