@@ -167,3 +167,11 @@ Pratik Singh
 MIT World Peace University
 
 Computer Science Engineering
+---
+
+# Documentation
+
+- [Installation](docs/installation.md)
+- [Environment variables](docs/environment.md)
+- [Features](docs/features.md)
+- Dev scripts for a local server: [scripts/](scripts/)
